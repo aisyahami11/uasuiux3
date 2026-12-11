@@ -1,0 +1,21 @@
+/* Pengaturan umum & kenyamanan baca */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Mencegah tabel atau elemen melebar keluar layar di HP */
+body {
+  overflow-x: hidden;
+}
+
+/* Efek halus saat baris tabel disorot */
+.table tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+/* Jarak fokus input agar lebih jelas saat diklik */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+}

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Jabatan & Divisi — SIMPEG</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body class="bg-light text-dark">
+
+  <div class="d-flex min-vh-100">
+    <!-- Sidebar -->
+    <aside class="bg-dark text-white p-3 d-flex flex-column" style="width: 240px; flex-shrink: 0;">
+      <a href="dashboard.html" class="d-flex align-items-center gap-2 text-white text-decoration-none pb-3 mb-3 border-bottom border-secondary">
+        <span class="badge bg-primary fs-6">SP</span>
+        <span class="fw-bold">SIMPEG Admin</span>
+      </a>
+
+      <ul class="nav nav-pills flex-column gap-1 mb-auto">
+        <li class="nav-item">
+          <a href="dashboard.html" class="nav-link text-white-50">Data Pegawai</a>
+        </li>
+        <li class="nav-item">
+          <a href="pegawai-form.html" class="nav-link text-white-50">Form Pegawai (CRUD)</a>
+        </li>
+        <li class="nav-item">
+          <a href="jabatan.html" class="nav-link active">Data Jabatan</a>
+        </li>
+        <li class="nav-item">
+          <a href="cuti.html" class="nav-link text-white-50">Data Cuti / Layanan</a>
+        </li>
+      </ul>
+
+      <div class="pt-3 border-top border-secondary small">
+        <a href="../index.html" class="text-white-50 text-decoration-none d-block mb-1">&larr; Lihat Frontend</a>
+        <a href="../login.html" class="text-danger text-decoration-none d-block">Logout</a>
+      </div>
+    </aside>
+
+    <!-- Konten Utama -->
+    <div class="flex-grow-1 d-flex flex-column min-w-0">
+      <header class="bg-white border-bottom px-4 py-3">
+        <h1 class="h5 mb-0 fw-bold">Data Jabatan & Divisi</h1>
+        <small class="text-muted">Kelola daftar jabatan, unit kerja, dan tambah data baru (CRUD)</small>
+      </header>
+
+      <main class="p-4 flex-grow-1">
+        <div class="container-fluid px-0">
+          <div class="row g-4">
+            <!-- Form Tambah Jabatan (CRUD) -->
+            <div class="col-lg-4">
+              <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white fw-semibold py-3">Tambah Jabatan</div>
+                <div class="card-body">
+                  <form id="form-jabatan" class="vstack gap-3">
+                    <div>
+                      <label for="kode-jabatan" class="form-label small">Kode Jabatan</label>
+                      <input
+                        id="kode-jabatan"
+                        type="text"
+                        class="form-control form-control-sm"
+                        required
+                        placeholder="Contoh: JBT-01"
+                      />
+                    </div>
+                    <div>
+                      <label for="nama-jabatan" class="form-label small">Nama Jabatan</label>
+                      <input
+                        id="nama-jabatan"
+                        type="text"
+                        class="form-control form-control-sm"
+                        required
+                        placeholder="Contoh: Analis SDM"
+                      />
+                    </div>
+                    <div>
+                      <label for="unit-jabatan" class="form-label small">Divisi / Unit Kerja</label>
+                      <select id="unit-jabatan" class="form-select form-select-sm" required>
+                        <option value="">Pilih divisi</option>
+                        <option value="Kepegawaian">Kepegawaian</option>
+                        <option value="Keuangan">Keuangan</option>
+                        <option value="Umum">Umum</option>
+                        <option value="Teknologi Informasi">Teknologi Informasi</option>
+                        <option value="Pelayanan">Pelayanan</option>
+                      </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-sm">Simpan Jabatan</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tabel List Jabatan + Pencarian -->
+            <div class="col-lg-8">
+              <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3 d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                  <span class="fw-semibold">Daftar Jabatan & Unit Kerja</span>
+                  <div style="min-width: 220px;">
+                    <input
+                      id="search-jabatan"
+                      type="search"
+                      class="form-control form-control-sm"
+                      placeholder="Cari kode, jabatan, atau unit..."
+                    />
+                  </div>
+                </div>
+
+                <div class="table-responsive">
+                  <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Kode</th>
+                        <th>Nama Jabatan</th>
+                        <th>Divisi / Unit Kerja</th>
+                        <th class="text-end">Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tabel-jabatan-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/backend.js"></script>
+</body>
+</html>

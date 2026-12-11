@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — SIMPEG Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50/70 text-slate-900 antialiased min-h-screen flex">
+
+  <!-- Sidebar Admin -->
+  <aside class="w-64 bg-white border-r border-slate-100 hidden md:flex flex-col justify-between p-5">
+    <div>
+      <a href="../index.html" class="flex items-center gap-2.5 mb-8 px-2">
+        <span class="w-9 h-9 rounded-xl bg-purple-600 text-white font-bold flex items-center justify-center text-sm">S</span>
+        <div class="leading-tight">
+          <span class="block font-bold text-slate-900 text-sm">SIMPEG</span>
+          <span class="block text-[10px] text-slate-400 uppercase tracking-wider">Admin Panel</span>
+        </div>
+      </a>
+
+      <nav class="space-y-1.5 text-sm font-medium">
+        <a href="dashboard.html" class="flex items-center px-3.5 py-2.5 rounded-xl bg-purple-600 text-white font-semibold">
+          Dashboard
+        </a>
+        <a href="pegawai-form.html" class="flex items-center px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-purple-50 hover:text-purple-600 transition">
+          Data Pegawai
+        </a>
+        <a href="jabatan.html" class="flex items-center px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-purple-50 hover:text-purple-600 transition">
+          Data Divisi / Jabatan
+        </a>
+        <a href="cuti.html" class="flex items-center px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-purple-50 hover:text-purple-600 transition">
+          Pengajuan Cuti
+        </a>
+      </nav>
+    </div>
+
+    <a href="../index.html" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-center text-xs font-semibold text-slate-600 hover:bg-slate-50 transition">
+      &larr; Ke Halaman Publik
+    </a>
+  </aside>
+
+  <!-- Konten Utama -->
+  <div class="flex-1 flex flex-col">
+    <header class="bg-white border-b border-slate-100 px-6 py-4 flex items-center justify-between">
+      <div>
+        <h1 class="text-xl font-extrabold text-slate-900">Dashboard</h1>
+        <p class="text-xs text-slate-400">Ringkasan data kepegawaian hari ini</p>
+      </div>
+      <span id="tanggal-hari-ini" class="text-xs text-slate-400"></span>
+    </header>
+
+    <main class="p-6 max-w-6xl w-full mx-auto space-y-6">
+      <!-- 4 Kartu Statistik -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-100 p-5 shadow-sm">
+          <p class="text-xs text-slate-400">Total Pegawai</p>
+          <p id="stat-total-pegawai" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-100 p-5 shadow-sm">
+          <p class="text-xs text-slate-400">Pegawai Aktif</p>
+          <p id="stat-pegawai-aktif" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-100 p-5 shadow-sm">
+          <p class="text-xs text-slate-400">Sedang Cuti</p>
+          <p id="stat-sedang-cuti" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-100 p-5 shadow-sm">
+          <p class="text-xs text-slate-400">Unit Kerja</p>
+          <p id="stat-unit-kerja" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+        </div>
+      </div>
+
+      <!-- Tabel Pegawai Terbaru -->
+      <div class="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="font-bold text-slate-900 text-base">Pegawai Terbaru</h2>
+          <a href="pegawai-form.html" class="text-xs font-semibold text-purple-600 hover:text-purple-700">
+            Lihat semua
+          </a>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-100 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                <th class="py-3 pr-4">NIP</th>
+                <th class="py-3 pr-4">Nama Pegawai</th>
+                <th class="py-3 pr-4">Divisi</th>
+                <th class="py-3 pr-4">Jabatan</th>
+                <th class="py-3">Status</th>
+              </tr>
+            </thead>
+            <tbody id="dashboard-pegawai-body" class="divide-y divide-slate-100 text-sm text-slate-700"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pengajuan Menunggu -->
+      <div class="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-bold text-slate-900 text-base">Pengajuan Menunggu</h2>
+          <a href="cuti.html" class="text-xs font-semibold text-purple-600 hover:text-purple-700">Kelola cuti</a>
+        </div>
+        <ul id="dashboard-pengajuan-list" class="space-y-2 text-xs sm:text-sm text-slate-500"></ul>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/backend.js"></script>
+</body>
+</html>

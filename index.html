@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIMPEG — Data Pegawai</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50/70 text-slate-900 antialiased min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <header class="bg-white border-b border-slate-100 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-xl bg-purple-600 text-white font-bold flex items-center justify-center text-sm shadow-sm">
+          S
+        </span>
+        <div class="leading-tight">
+          <span class="block font-bold text-slate-900 text-sm tracking-tight">SIMPEG</span>
+          <span class="block text-[10px] font-medium text-slate-400 uppercase tracking-wider">Data Pegawai</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <a href="index.html" class="text-purple-600 font-semibold">Beranda</a>
+        <a href="form-layanan.html" class="text-slate-600 hover:text-purple-600 transition">Pengajuan Cuti</a>
+        <a href="#tentang" class="text-slate-600 hover:text-purple-600 transition">Tentang</a>
+      </nav>
+
+      <a href="login.html" class="px-4 py-2 text-sm font-medium rounded-lg border border-slate-200 text-slate-700 hover:border-purple-600 hover:text-purple-600 transition">
+        Login
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main class="flex-1">
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-12">
+      <div class="bg-white rounded-3xl border border-slate-100 p-8 sm:p-12 shadow-sm grid md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-7 space-y-5">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-purple-600">
+            Layanan Kepegawaian Terpadu
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 leading-tight">
+            Kelola data pegawai <span class="text-purple-600">lebih mudah.</span>
+          </h1>
+          <p class="text-slate-500 text-sm sm:text-base max-w-lg leading-relaxed">
+            Sistem informasi terpadu untuk pengelolaan data, administrasi, dan layanan kepegawaian yang lebih efisien.
+          </p>
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <a href="form-layanan.html" class="px-5 py-3 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-sm font-semibold shadow-sm transition">
+              Ajukan Cuti &rarr;
+            </a>
+            <a href="login.html" class="px-5 py-3 rounded-xl bg-white border border-slate-200 hover:border-slate-300 text-slate-700 text-sm font-semibold transition">
+              Masuk sebagai Admin
+            </a>
+          </div>
+        </div>
+
+        <!-- Frame Foto Pegawai di Sebelah Kanan Hero Section -->
+<div class="md:col-span-5">
+  <div class="h-72 sm:h-80 w-full rounded-2xl bg-purple-50 border border-purple-100 overflow-hidden shadow-sm">
+    <img
+      src="assets/img/image.png"
+      alt="Foto Pegawai dan Layanan SIMPEG"
+      class="w-full h-full object-cover"
+    />
+  </div>
+</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Apa yang Anda butuhkan? -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+      <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-6">Apa yang Anda butuhkan?</h2>
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="font-bold text-slate-900 text-base">Pengajuan Cuti</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1.5">Ajukan permohonan cuti secara daring.</p>
+          </div>
+          <a href="form-layanan.html" class="mt-6 inline-flex items-center text-xs sm:text-sm font-semibold text-purple-600 hover:text-purple-700">
+            Ajukan sekarang &rarr;
+          </a>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="font-bold text-slate-900 text-base">Data Kepegawaian</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1.5">Akses informasi dan pengelolaan data pegawai.</p>
+          </div>
+          <a href="login.html" class="mt-6 inline-flex items-center text-xs sm:text-sm font-semibold text-purple-600 hover:text-purple-700">
+            Lihat informasi &rarr;
+          </a>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="font-bold text-slate-900 text-base">Status Pengajuan</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1.5">Pantau progres dan riwayat pengajuan cuti.</p>
+          </div>
+          <a href="login.html" class="mt-6 inline-flex items-center text-xs sm:text-sm font-semibold text-purple-600 hover:text-purple-700">
+            Cek status &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Profil Instansi -->
+    <section id="tentang" class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+      <span class="text-xs font-bold uppercase tracking-wider text-purple-600">Profil Instansi</span>
+      <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
+        Pelayanan yang transparan, data yang terpercaya.
+      </h2>
+
+      <!-- Statistik Dinamis dari Data Input -->
+      <div class="grid grid-cols-3 gap-6 max-w-2xl mt-6 mb-8">
+        <div>
+          <p id="landing-total-pegawai" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</p>
+          <p class="text-xs text-slate-500 mt-0.5">Pegawai terdata</p>
+        </div>
+        <div>
+          <p id="landing-total-cuti" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</p>
+          <p class="text-xs text-slate-500 mt-0.5">Pengajuan cuti</p>
+        </div>
+        <div>
+          <p class="text-2xl sm:text-3xl font-extrabold text-slate-900">100%</p>
+          <p class="text-xs text-slate-500 mt-0.5">Tersinkronisasi</p>
+        </div>
+      </div>
+
+      <!-- Banner / Video Profil -->
+      <div class="rounded-2xl bg-slate-200/80 border border-slate-200 h-56 sm:h-72 flex items-end p-6 relative overflow-hidden">
+        <button
+          type="button"
+          id="btn-video-profil"
+          class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-900 bg-white/90 hover:bg-white px-4 py-2.5 rounded-xl shadow-sm transition"
+        >
+          <span>&#9654;</span> Lihat video profil SIMPEG
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200/70 bg-white py-6 mt-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 text-xs text-slate-400 flex flex-col sm:flex-row justify-between gap-2">
+      <p>&copy; 2026 SIMPEG. Sistem Informasi Manajemen Data Pegawai.</p>
+      <p>Kelompok 3 — UI/UX</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/frontend.js"></script>
+</body>
+</html>
